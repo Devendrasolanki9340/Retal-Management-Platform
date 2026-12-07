@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* ──────────────────────────────────────────────────────────────
+     PRIMARY — Orange palette (was blue)
+     All primary-* classes now use warm orange tones
+  ────────────────────────────────────────────────────────────── */
+  --color-primary-50: #fff7ed;
+  --color-primary-100: #ffedd5;
+  --color-primary-200: #fed7aa;
+  --color-primary-300: #fdba74;
+  --color-primary-400: #fb923c;
+  --color-primary-500: #f97316;
+  --color-primary-600: #ea580c;
+  --color-primary-700: #c2410c;
+  --color-primary-800: #9a3412;
+  --color-primary-900: #7c2d12;
+  --color-primary-950: #431407;
+
+  /* ──────────────────────────────────────────────────────────────
+     SLATE — remapped from dark navy to warm light orange neutrals.
+     All existing bg-slate-* / text-slate-* / border-slate-* classes
+     across the entire app automatically adopt these new values.
+     Scale is INVERTED relative to the old dark theme:
+       slate-950 (was body bg #020617) → orange-200  (new body bg)
+       slate-900 (was card bg)         → white        (new card bg)
+       slate-800 (was panel)           → orange-50    (new panel)
+       slate-700 (was border)          → orange-200   (new border)
+       slate-600 (was dim)             → orange-300   (dim accent)
+       slate-500 (was muted text)      → gray-400     (muted text)
+       slate-400 (was secondary text)  → gray-500     (secondary text)
+       slate-300 (was label text)      → gray-600     (label text)
+       slate-200 (was body text)       → gray-700     (body text)
+       slate-100 (was heading text)    → gray-800     (heading text)
+       slate-50  (was hover surface)   → orange-50    (hover surface)
+  ────────────────────────────────────────────────────────────── */
+  --color-slate-950: #fed7aa;
+  /* orange-200 — body background */
+  --color-slate-900: #ffffff;
+  /* white — card / panel background */
+  --color-slate-800: #fff7ed;
+  /* orange-50 — secondary bg / hover */
+  --color-slate-700: #fed7aa;
+  /* orange-200 — border default */
+  --color-slate-600: #fdba74;
+  /* orange-300 — dim accent border */
+  --color-slate-500: #9ca3af;
+  /* gray-400 — muted / placeholder text */
+  --color-slate-400: #6b7280;
+  /* gray-500 — secondary text */
+  --color-slate-300: #4b5563;
+  /* gray-600 — label / caption text */
+  --color-slate-200: #374151;
+  /* gray-700 — body text */
+  --color-slate-100: #1f2937;
+  /* gray-800 — heading / primary text */
+  --color-slate-50: #fff7ed;
+  /* orange-50 — subtle hover surface */
+
+  /* ──────────────────────────────────────────────────────────────
+     SURFACE — warm light equivalents (used in dashboard/cards)
+  ────────────────────────────────────────────────────────────── */
+  --color-surface-800: #ffedd5;
+  /* orange-100 */
+  --color-surface-900: #fff7ed;
+  /* orange-50 */
+  --color-surface-950: #fed7aa;
+  /* orange-200 — matches body */
+
+  /* ──────────────────────────────────────────────────────────────
+     ACCENT — kept as warm orange (was already orange)
+  ────────────────────────────────────────────────────────────── */
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+
+  /* ── Typography ── */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* ── Border Radius ── */
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+
+  /* ── Transitions ── */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base Reset & Defaults ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #fed7aa;
+  /* orange-200 */
+  color: #1f2937;
+  /* gray-800 */
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar Styling — warm orange tones ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffedd5;
+  /* orange-100 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ea580c;
+  /* orange-600 (dark orange) */
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c2410c;
+  /* orange-700 (darker orange) */
+}
+
+/* ── Focus Visible ── */
+:focus-visible {
+  outline: 2px solid #ea580c;
+  /* orange-600 */
+  outline-offset: 2px;
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: #fb923c;
+  /* orange-400 */
+  color: #ffffff;
+}
+
+/* ── Button Shine Animation ── */
+@keyframes btn-shine {
+  0% {
+    transform: translateX(-100%) skewX(-15deg);
+  }
+
+  100% {
+    transform: translateX(250%) skewX(-15deg);
+  }
+}
+
+.animate-btn-shine {
+  animation: btn-shine 2.4s ease-in-out infinite;
+}
+
+/* ── Hero Entrance Animation ── */
+@keyframes hero-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-350 {
+  animation-delay: 350ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+.delay-650 {
+  animation-delay: 650ms;
+}
+
+.delay-800 {
+  animation-delay: 800ms;
+}
+
+/* ── Floating orb ── */
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+
+  50% {
+    transform: translateY(-28px) scale(1.05);
+  }
+}
+
+@keyframes float-slow-rev {
+
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+
+  50% {
+    transform: translateY(28px) scale(1.05);
+  }
+}
+
+.animate-float {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+.animate-float-rev {
+  animation: float-slow-rev 11s ease-in-out infinite;
+}
+
+/* ── Hero grid overlay ── */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* ── Cart Icon Movement Animation ── */
+@keyframes cart-bounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  15% {
+    transform: translateY(-3px) rotate(-10deg) scale(1.08);
+  }
+  30% {
+    transform: translateY(1px) rotate(6deg) scale(1.04);
+  }
+  45% {
+    transform: translateY(-1.5px) rotate(-3deg) scale(1.02);
+  }
+  60% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.animate-cart-bounce {
+  display: inline-block;
+  transform-origin: center bottom;
+  animation: cart-bounce 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
